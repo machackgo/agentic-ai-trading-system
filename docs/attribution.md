@@ -77,3 +77,16 @@ one-line restatement of the course rule so the two can be compared.
 
 The adapter weights are not committed. No raw news text, logs, order IDs or
 account identifiers are included.
+
+## Interface lines and verification
+
+The assignment fixed the names and signatures of the functions students had to implement (for example
+`llm_agent_decide(...)`, `TradingMemory.get_memories(...)`, `run_trading_loop(...)`), so those signature lines, and a few
+one-line hints from the TODO text, appear in `notebook_code/` as the course wrote them. A line-by-line comparison with the
+original course notebook found about 30 such short lines and no course function bodies, prompts or infrastructure.
+Helpers without a `[Student]` marker (`_market_open`, `_open_order_symbols`, `_pick_symbols`, `_kill_switch_on`,
+`_orders_today`, `_iter_json_values`, `_canonical_completion`, ...) do not exist in the original course notebook.
+
+## AI assistance
+
+The original implementation and this repository were developed with substantial help from Claude Code (Anthropic). The author reviewed the work and ran every experiment.

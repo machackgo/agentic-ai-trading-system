@@ -179,6 +179,10 @@ The short version: high guard-override rate, frequent JSON and reasoning failure
 
 See [docs/attribution.md](docs/attribution.md) for details.
 
+## AI assistance
+
+This project was developed with substantial help from an AI coding assistant (Claude Code, Anthropic). That covers both the original assignment implementation and this portfolio repository: the extraction, the portable re-implementation, the tests and the documentation. I directed the design, decided all safety settings, authorized every paper-trading stage and ran the live week. All results come from the actual notebook runs and logs, as traced in `docs/RESULTS_PROVENANCE.md`.
+
 ## License
 
 MIT (see [LICENSE](LICENSE)), covering only the student-authored code and documentation in this repository. It does not cover the course framework, the model weights or third-party content.
