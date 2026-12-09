@@ -1,0 +1,62 @@
+{
+  "note": "Historical SIMULATED backtests (course backtester, $100,000 simulated cash, daily decisions, yfinance closes). Numbers copied from the saved outputs of the submitted notebook; see docs/RESULTS_PROVENANCE.md for the exact cell of each value.",
+  "task_4a_base_model_backtest": {
+    "source": "notebook cell 52 output (RESULTS block and labelling comparison)",
+    "model": "Qwen/Qwen2.5-1.5B-Instruct (base, no adapter)",
+    "period": ["2026-08-14", "2026-11-06"],
+    "n_days_argument": 60,
+    "initial_equity": 100000.00,
+    "final_equity": 99778.65,
+    "return_pct_rounded": -0.22,
+    "simulated_trades": 46,
+    "labelled_episodes": 39,
+    "labels": {
+      "portfolio_pnl_rule": {"good": 22, "bad": 17},
+      "decision_level_rule": {"good": 18, "bad": 21},
+      "episodes_where_rules_disagree": 8
+    },
+    "example_disagreement": {
+      "date": "2026-09-09",
+      "trades": "buy 1 META",
+      "portfolio_pnl": 136.69,
+      "own_trade_pnl": -9.30,
+      "portfolio_rule": "GOOD",
+      "decision_level_rule": "BAD"
+    }
+  },
+  "task_4c_paired_backtest": {
+    "source": "notebook cell 60 output (both RESULTS blocks) and cell 61 output (unrounded comparison)",
+    "in_sample": true,
+    "caveat": "The 20 dates are inside the 4a data-collection window that produced the training labels. Both arms lost money. Not evidence of generalization.",
+    "period": ["2026-10-12", "2026-11-06"],
+    "n_days_argument": 20,
+    "base": {"initial_equity": 100000.00, "final_equity": 99805.43, "return_pct": -0.19457, "simulated_trades": 13},
+    "lora": {"initial_equity": 100000.00, "final_equity": 99958.03, "return_pct": -0.04197, "simulated_trades": 5},
+    "difference_lora_minus_base_usd": 152.60,
+    "difference_pct_points": 0.1526
+  },
+  "improvement_3_date_safe_tools": {
+    "source": "notebook cell 41 output",
+    "decision_date": "2026-10-10",
+    "symbol": "NVDA",
+    "original_tool_no_date": {"bars": ["2026-11-02", "2026-11-06"], "future_bars": 5, "total_bars": 5},
+    "date_scoped_wrapper": {"bars": ["2026-10-05", "2026-10-09"], "future_bars": 0, "total_bars": 5}
+  },
+  "improvement_2_prompt_smoke_test": {
+    "source": "notebook cell 39 output",
+    "dates": ["2026-10-27", "2026-10-28", "2026-10-29"],
+    "before_provided_prompt_sampled": {"tool_days": 3, "nudges": 4, "parse_failures": 4, "fallbacks": 0, "executable_days": 2},
+    "after_chat_template_greedy": {"tool_days": 3, "nudges": 1, "parse_failures": 0, "fallbacks": 0, "executable_days": 3},
+    "caveat": "n = 3 dates with a sampled baseline; earlier local runs (cell 40 note) showed the opposite direction. Inconclusive."
+  },
+  "task_4b_sft": {
+    "source": "notebook cell 60 output; results/adapter_training_log.json; adapter_config.json",
+    "base_model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "training_examples": 18,
+    "lora": {"r": 8, "alpha": 16, "dropout": 0.05, "target_modules": ["q_proj", "v_proj"]},
+    "epochs": 3, "learning_rate": 0.0002, "batch_size": 1, "max_length": 2048,
+    "trainable_params": 1089536, "total_params": 1544803840, "trainable_pct": 0.0705,
+    "epoch_mean_train_loss": [0.6288, 0.3626, 0.2562],
+    "adapter_sha256": "03870334fbfde838fd909e2788594103206f9c995752d69cc3149f33d57e8615"
+  }
+}

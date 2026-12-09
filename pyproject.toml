@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentic-ai-trading-system"
+version = "0.1.0"
+description = "Testable re-implementation of the guard, labelling, date-safe indicator and BM25 memory logic from an LLM paper-trading agent (course project)."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Mohammed Mubashir Uddin Faraz" }]
+dependencies = ["numpy>=1.24", "pandas>=2.0", "rank-bm25>=0.2.2"]
+
+[project.optional-dependencies]
+test = ["pytest>=7.0"]
+
+[tool.setuptools]
+packages = ["trading_agent"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

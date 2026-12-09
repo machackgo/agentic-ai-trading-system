@@ -1,0 +1,131 @@
+{
+  "note": "Alpaca PAPER account (simulated broker, no real money). 'orders_sent' = submissions accepted by the paper API; 'order_status_at_log_time' = status logged ~2 s after submission, not a reconciled fill record. Dry-run sessions send no orders and are excluded from paper totals.",
+  "sessions": {
+    "2026-11-11": {
+      "mode": "paper",
+      "runs_in_file": 2,
+      "incomplete_runs": [
+        {
+          "started_utc": "2026-11-11 15:06",
+          "loops_started": 1,
+          "orders_sent": 0
+        }
+      ],
+      "started_utc": "2026-11-11 15:14",
+      "adapter_sha256": "03870334fbfde838fd909e2788594103206f9c995752d69cc3149f33d57e8615",
+      "paper_endpoint_verified": true,
+      "loops_started": 80,
+      "iterations": 80,
+      "orders_sent": 2,
+      "dry_run_decisions": 0,
+      "rejected_or_errors": 0,
+      "model_buy_sell_proposals": 80,
+      "guard_overrides": 78,
+      "guard_overrides_by_reason": {
+        "contradictory_evidence": 74,
+        "duplicate_order": 4
+      },
+      "order_status_at_log_time": {
+        "filled": 2
+      },
+      "opening_equity": 100000.0,
+      "final_equity": 100004.19,
+      "final_cash": 99650.27
+    },
+    "2026-11-12": {
+      "mode": "paper",
+      "runs_in_file": 1,
+      "incomplete_runs": [],
+      "started_utc": "2026-11-12 15:17",
+      "adapter_sha256": "03870334fbfde838fd909e2788594103206f9c995752d69cc3149f33d57e8615",
+      "paper_endpoint_verified": true,
+      "loops_started": 80,
+      "iterations": 80,
+      "orders_sent": 20,
+      "dry_run_decisions": 0,
+      "rejected_or_errors": 0,
+      "model_buy_sell_proposals": 80,
+      "guard_overrides": 60,
+      "guard_overrides_by_reason": {
+        "duplicate_order": 10,
+        "contradictory_evidence": 7,
+        "order_cap": 43
+      },
+      "order_status_at_log_time": {
+        "partially_filled": 1,
+        "new": 2,
+        "filled": 17
+      },
+      "opening_equity": 99976.7,
+      "final_equity": 99978.35,
+      "final_cash": 99812.6
+    },
+    "2026-11-13": {
+      "mode": "paper",
+      "runs_in_file": 1,
+      "incomplete_runs": [],
+      "started_utc": "2026-11-13 16:32",
+      "adapter_sha256": "03870334fbfde838fd909e2788594103206f9c995752d69cc3149f33d57e8615",
+      "paper_endpoint_verified": true,
+      "loops_started": 80,
+      "iterations": 80,
+      "orders_sent": 20,
+      "dry_run_decisions": 0,
+      "rejected_or_errors": 0,
+      "model_buy_sell_proposals": 83,
+      "guard_overrides": 63,
+      "guard_overrides_by_reason": {
+        "duplicate_order": 14,
+        "order_cap": 48,
+        "contradictory_evidence": 1
+      },
+      "order_status_at_log_time": {
+        "filled": 19,
+        "partially_filled": 1
+      },
+      "opening_equity": 99973.06,
+      "final_equity": 99968.08,
+      "final_cash": 97108.04
+    },
+    "2026-11-17": {
+      "mode": "dry_run",
+      "runs_in_file": 1,
+      "incomplete_runs": [],
+      "started_utc": "2026-11-17 17:20",
+      "adapter_sha256": "03870334fbfde838fd909e2788594103206f9c995752d69cc3149f33d57e8615",
+      "paper_endpoint_verified": true,
+      "loops_started": 80,
+      "iterations": 80,
+      "orders_sent": 0,
+      "dry_run_decisions": 80,
+      "rejected_or_errors": 0,
+      "model_buy_sell_proposals": 80,
+      "guard_overrides": 0,
+      "guard_overrides_by_reason": {},
+      "order_status_at_log_time": {},
+      "opening_equity": 99923.2,
+      "final_equity": 99911.9,
+      "final_cash": 97108.0
+    }
+  },
+  "paper_totals": {
+    "paper_sessions": [
+      "2026-11-11",
+      "2026-11-12",
+      "2026-11-13"
+    ],
+    "loops": 240,
+    "orders_sent": 42,
+    "model_buy_sell_proposals": 243,
+    "guard_overrides": 201,
+    "opening_equity": 100000.0,
+    "final_equity": 99968.08,
+    "change_usd": -31.92,
+    "change_pct": -0.03192,
+    "order_status_at_log_time": {
+      "filled": 38,
+      "partially_filled": 2,
+      "new": 2
+    }
+  }
+}

@@ -1,0 +1,15 @@
+# What the original Colab notebook used (for reference; the course framework
+# notebook itself is not included in this repository).
+torch
+transformers
+accelerate
+peft
+trl
+datasets
+safetensors
+alpaca-py
+rank_bm25
+requests
+yfinance
+pandas
+numpy

@@ -1,0 +1,13 @@
+{
+  "examples": 18,
+  "epochs": 3,
+  "lr": 0.0002,
+  "batch_size": 1,
+  "epoch_losses": [
+    0.6288466528058052,
+    0.3626429910461108,
+    0.25615225173532963
+  ],
+  "base_model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "saved_unix": 1794187057
+}

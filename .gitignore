@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Environments and secrets
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+env/
+
+# Model weights, data and logs (never committed)
+*.safetensors
+*.bin
+*.pt
+*.ckpt
+lora_adapter/
+logs/
+data/
+*.log
+news_*.json
+*_DRYRUN*
+sft_data*.jsonl
+trading_memory*.json
+*.ipynb
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
